@@ -1,0 +1,26 @@
+# Fork-specific overrides for luka-leko/theodolite.
+#
+# Use the images built from this fork instead of the official ones:
+#
+#   helm install theodolite ./helm -f helm/preconfigs/fork.yaml
+#
+# Combine with other preconfigs as needed (later files take precedence), e.g.:
+#
+#   helm install theodolite ./helm -f helm/preconfigs/kafka-less.yaml -f helm/preconfigs/fork.yaml
+#
+# Keeping these overrides here instead of in values.yaml avoids merge
+# conflicts when syncing with upstream. The images must be published to
+# ghcr.io/luka-leko before this file can be used.
+
+operator:
+  image: ghcr.io/luka-leko/theodolite
+  imageTag: latest
+
+  # Uncomment once fork builds of the SLO checkers are published.
+  # sloChecker:
+  #   generic:
+  #     image: ghcr.io/luka-leko/theodolite-slo-checker-generic
+  #     imageTag: latest
+  #   lagTrend:
+  #     image: ghcr.io/luka-leko/theodolite-slo-checker-lag-trend
+  #     imageTag: latest

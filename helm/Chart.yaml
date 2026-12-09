@@ -3,7 +3,7 @@ name: theodolite
 description: Theodolite is a framework for benchmarking the horizontal and vertical scalability of cloud-native applications.
 home: https://www.theodolite.rocks
 sources:
-  - https://github.com/cau-se/theodolite
+  - https://github.com/luka-leko/theodolite
 maintainers:
 - name: Sören Henning
   email: soeren.henning@dynatrace.com

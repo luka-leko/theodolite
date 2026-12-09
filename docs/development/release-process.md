@@ -35,13 +35,13 @@ again be merged into main.
 
 4. Create a Helm package by running `./build-package.sh` from the chart directory.
 
-5. Update the Helm repository index of located at `/docs` by running `./update-index.sh v0.3.1`.
+5. Update the Helm repository index of located at `/docs` by running `./update-index.sh v0.3.1`. The index points to Helm packages attached to the releases of the `luka-leko/theodolite` GitHub repository.
 
 6. Commit these changes to the `v0.3` branch.
 
 7. Tag this commit `v0.3.1` (can be done via GitLab). The corresponding Docker images will be uploaded from the CI/CD pipeline.
 
-8. Create *releases* on GitLab and GitHub. Upload the generated Helm package to these releases via the UIs of GitLab and GitHub.
+8. Create a *release* on the `luka-leko/theodolite` GitHub repository and upload the generated Helm package to it, e.g., `gh release create v0.3.1 helm/theodolite-0.3.1.tgz`.
 
 9. Switch to the `main` branch.
 
