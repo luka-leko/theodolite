@@ -61,7 +61,7 @@ kubectl delete crd prometheusrules.monitoring.coreos.com
 kubectl delete crd scrapeconfigs.monitoring.coreos.com
 kubectl delete crd servicemonitors.monitoring.coreos.com
 kubectl delete crd thanosrulers.monitoring.coreos.com
-# CRDs for Strimzi
+# CRDs for Strimzi (only if installed by a previous version of this chart)
 kubectl delete crd kafkabridges.kafka.strimzi.io
 kubectl delete crd kafkaconnectors.kafka.strimzi.io
 kubectl delete crd kafkaconnects.kafka.strimzi.io
@@ -84,7 +84,6 @@ The following 3rd party charts are used by Theodolite:
 - Kube Prometheus Stack
   - to install the Prometheus Operator, which is used to create a Prometheus instances
   - to deploy Grafana (including a dashboard and a data source configuration)
-- Strimzi (for managing Kafka and Zookeeper)
 
 ### Hints
 

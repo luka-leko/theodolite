@@ -1,82 +1,6 @@
-###
-# Theodolite resources
-###
-
-kafkaClient:
-  enabled: false
-  nodeSelector: {}
-
-kcat:
-  enabled: false
-  nodeSelector: {}
-
 ####
 ## Configuration of sub charts
 ###
-
-
-###
-# Strimzi and Kafka
-###
-strimzi-kafka-operator:
-  createGlobalResources: false # Might disable some of Strimzi's features
-
-strimzi:
-  enabled: true
-  kafka:
-    listeners:
-      - name: plain
-        port: 9092
-        type: internal
-        tls: false
-    replicas: 3
-    config:
-      "message.max.bytes": "134217728" # 128 MB
-      "replica.fetch.max.bytes": "134217728" #128 MB
-      "auto.create.topics.enable": false
-      "log.retention.ms": "7200000" # 2h
-      "metrics.sample.window.ms": "5000" #5s
-    storage:
-      type: ephemeral
-    nodeSelectorTerms: []
-    resources: {}
-    
-  zookeeper:
-    replicas: 3
-    zooEntrance:
-      enabled: true
-      nodeSelector: {}
-      zookeeperClient:
-        enabled: true
-        nodeSelector: {}
-    nodeSelectorTerms: []
-  
-  topicOperator:
-    enabled: true
-  
-  kafkaExporter:
-    enabled: true
-
-  schemaRegistry:
-    enabled: true
-    replicaCount: 1
-    ## ref: https://hub.docker.com/r/confluentinc/cp-schema-registry/
-    image: confluentinc/cp-schema-registry
-    #imageTag: 6.1.0
-    imageTag: 5.4.0
-    imagePullPolicy: IfNotPresent
-    servicePort: 8081
-    heapOptions: "-Xms512M -Xmx512M"
-    resources: {}
-    nodeSelector: {}
-    tolerations: []
-    affinity: {}
-    securityContext:
-      runAsUser: 10001
-      runAsGroup: 10001
-      fsGroup: 10001
-      runAsNonRoot: true
-
 
 ###
 # Prometheus Monitoring Stack (Prometheus Operator)
@@ -270,7 +194,8 @@ operator:
           memory: "128Mi"
           cpu: "100m"
     lagTrend:
-      enabled: true
+      # Kafka consumer lag SLO checker, only needed for the stream processing benchmarks
+      enabled: false
       image: ghcr.io/cau-se/theodolite-slo-checker-lag-trend
       imageTag: latest
       imagePullPolicy: Always
@@ -298,53 +223,55 @@ operator:
       imagePullPolicy: IfNotPresent
       #resources: {}
 
+  # Stream processing benchmarks. They require a Kafka cluster (managed by Strimzi),
+  # which is not installed by this chart and has to be provided separately.
   theodoliteBenchmarks:
     resourceConfigMaps:
-      uc1LoadGenerator: true
-      uc1Kstreams: true
-      uc1Flink: true
-      uc1Hazelcast: true
-      uc1BeamFlink: true
-      uc1BeamSamza: true
-      uc2LoadGenerator: true
-      uc2Kstreams: true
-      uc2Flink: true
-      uc2Hazelcast: true
-      uc2BeamFlink: true
-      uc2BeamSamza: true
-      uc3LoadGenerator: true
-      uc3Kstreams: true
-      uc3Flink: true
-      uc3Hazelcast: true
-      uc3BeamFlink: true
-      uc3BeamSamza: true
-      uc4LoadGenerator: true
-      uc4Kstreams: true
-      uc4Flink: true
-      uc4Hazelcast: true
-      uc4BeamFlink: true
-      uc4BeamSamza: true
+      uc1LoadGenerator: false
+      uc1Kstreams: false
+      uc1Flink: false
+      uc1Hazelcast: false
+      uc1BeamFlink: false
+      uc1BeamSamza: false
+      uc2LoadGenerator: false
+      uc2Kstreams: false
+      uc2Flink: false
+      uc2Hazelcast: false
+      uc2BeamFlink: false
+      uc2BeamSamza: false
+      uc3LoadGenerator: false
+      uc3Kstreams: false
+      uc3Flink: false
+      uc3Hazelcast: false
+      uc3BeamFlink: false
+      uc3BeamSamza: false
+      uc4LoadGenerator: false
+      uc4Kstreams: false
+      uc4Flink: false
+      uc4Hazelcast: false
+      uc4BeamFlink: false
+      uc4BeamSamza: false
     benchmarks:
-      uc1Kstreams: true
-      uc1Flink: true
-      uc1Hazelcast: true
-      uc1BeamFlink: true
-      uc1BeamSamza: true
-      uc2Kstreams: true
-      uc2Flink: true
-      uc2Hazelcast: true
-      uc2BeamFlink: true
-      uc2BeamSamza: true
-      uc3Kstreams: true
-      uc3Flink: true
-      uc3Hazelcast: true
-      uc3BeamFlink: true
-      uc3BeamSamza: true
-      uc4Kstreams: true
-      uc4Flink: true
-      uc4Hazelcast: true
-      uc4BeamFlink: true
-      uc4BeamSamza: true
+      uc1Kstreams: false
+      uc1Flink: false
+      uc1Hazelcast: false
+      uc1BeamFlink: false
+      uc1BeamSamza: false
+      uc2Kstreams: false
+      uc2Flink: false
+      uc2Hazelcast: false
+      uc2BeamFlink: false
+      uc2BeamSamza: false
+      uc3Kstreams: false
+      uc3Flink: false
+      uc3Hazelcast: false
+      uc3BeamFlink: false
+      uc3BeamSamza: false
+      uc4Kstreams: false
+      uc4Flink: false
+      uc4Hazelcast: false
+      uc4BeamFlink: false
+      uc4BeamSamza: false
 
 serviceAccount:
   create: true

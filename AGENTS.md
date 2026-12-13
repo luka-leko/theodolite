@@ -20,7 +20,7 @@ Theodolite was originally designed for benchmarking **stream processing framewor
 | `theodolite/` | Kotlin/Quarkus | Core Kubernetes operator |
 | `theodolite-benchmarks/` | Java | 4 benchmark use cases × multiple streaming frameworks |
 | `slo-checker/` | Python | SLO checker sidecars (run inside the Theodolite operator pod) |
-| `helm/` | YAML | Helm chart (includes Prometheus; Strimzi only needed for stream processing benchmarks) |
+| `helm/` | YAML | Helm chart (includes Prometheus and Grafana) |
 | `docs/` | Jekyll/Ruby | Documentation website |
 | `buildimages/` | Dockerfile | CI build infrastructure images |
 | `util/` | - | Utilities (e.g., random-scheduler) |
@@ -38,7 +38,7 @@ SLOs are evaluated via a pipeline: an **SLI** defines *how* to collect a metric 
 
 ## Theodolite Stream Processing Benchmarks
 
-Theodolite ships with 4 stream processing benchmarks implemented across multiple frameworks. They are independent of the operator, require a Kafka cluster (via Strimzi, enabled by default), and their Kubernetes resource manifests live in `theodolite-benchmarks/definitions/`.
+Theodolite ships with 4 stream processing benchmarks implemented across multiple frameworks. They are independent of the operator, require a Kafka cluster managed by Strimzi (not installed by the Helm chart), and their Kubernetes resource manifests live in `theodolite-benchmarks/definitions/`.
 
 ## Contributing
 
