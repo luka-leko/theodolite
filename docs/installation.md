@@ -33,6 +33,10 @@ For Kubernetes clusters with limited resources such as on local developer instal
 
 Theodolite does not install Kafka. The [stream processing benchmarks](theodolite-benchmarks) shipped with Theodolite require a Kafka cluster managed by [Strimzi](https://strimzi.io/), which has to be installed separately. These benchmarks and the corresponding lag trend SLO checker are disabled by default and can be enabled via `operator.theodoliteBenchmarks` and `operator.sloChecker.lagTrend.enabled`.
 
+### Image versions
+
+By default, the chart uses the images of the Theodolite operator, the SLO checkers and the random scheduler matching the chart's `appVersion` (e.g., `v0.11.0` for chart version 0.11.0). Snapshot versions of the chart use the `latest` images instead. To use a different version, set the corresponding `imageTag` value, for example `operator.imageTag`.
+
 ### Persisting results
 
 To store the results of benchmark executions in a [PersistentVolume](https://kubernetes.io/docs/concepts/storage/persistent-volumes), `operator.resultsVolume.persistent.enabled` has to be set to `true`. This requires that either a statically provisioned PersistentVolume is available or a dynamic provisioner exists (which is the case for many Kubernetes installations). If required, you can select a storage class with `operator.resultsVolume.persistent.storageClassName`.
