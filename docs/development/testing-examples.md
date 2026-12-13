@@ -48,12 +48,11 @@ k3d image import \
 
 ## Step 4: Install the Helm chart
 
-Install Theodolite with the Kafka-less preconfig, pointing every image to the locally built `:dev` tags:
+Install Theodolite, pointing every image to the locally built `:dev` tags:
 
 ```sh
 helm dependencies update ./helm
 helm install theodolite ./helm \
-  -f helm/preconfigs/kafka-less.yaml \
   --set operator.image=theodolite \
   --set operator.imageTag=dev \
   --set operator.imagePullPolicy=IfNotPresent \

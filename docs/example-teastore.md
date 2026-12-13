@@ -31,11 +31,10 @@ Before running a benchmark, we need to install Theodolite and OSM on our cluster
 
 In general, Theodolite can be installed using Helm as described in the [installation guide](installation).
 However, we need to make sure that no OSM sidecards are injected into the pod of Theodolite, Prometheus, etc.
-As we do not use Kafka in this example, we can omit the Strimzi installation.
 If no further configuration is required, run the following command to install Theodolite:
 
 ```sh
-helm install theodolite theodolite/theodolite -f https://raw.githubusercontent.com/cau-se/theodolite/main/helm/preconfigs/osm-ready.yaml -f https://raw.githubusercontent.com/cau-se/theodolite/main/helm/preconfigs/kafka-less.yaml
+helm install theodolite theodolite/theodolite -f https://raw.githubusercontent.com/cau-se/theodolite/main/helm/preconfigs/osm-ready.yaml
 ```
 
 ### Install Open Service Mesh

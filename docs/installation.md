@@ -29,9 +29,9 @@ For this purpose the [default values file](https://github.com/cau-se/theodolite/
 
 For Kubernetes clusters with limited resources such as on local developer installations, we provide a [minimal values file](https://github.com/cau-se/theodolite/blob/main/helm/preconfigs/minimal.yaml).
 
-### Installation without Kafka
+### Kafka for stream processing benchmarks
 
-Per default, Theodolite sets up a Kafka cluster. For benchmarking scenarios where Kafka is not needed, you can disable all Kafka-related parts using a [*Kafka-less* values file](https://github.com/cau-se/theodolite/blob/main/helm/preconfigs/kafka-less.yaml).
+Theodolite does not install Kafka. The [stream processing benchmarks](theodolite-benchmarks) shipped with Theodolite require a Kafka cluster managed by [Strimzi](https://strimzi.io/), which has to be installed separately. These benchmarks and the corresponding lag trend SLO checker are disabled by default and can be enabled via `operator.theodoliteBenchmarks` and `operator.sloChecker.lagTrend.enabled`.
 
 ### Persisting results
 
@@ -98,7 +98,7 @@ kubectl delete crd prometheusrules.monitoring.coreos.com
 kubectl delete crd scrapeconfigs.monitoring.coreos.com
 kubectl delete crd servicemonitors.monitoring.coreos.com
 kubectl delete crd thanosrulers.monitoring.coreos.com
-# CRDs for Strimzi
+# CRDs for Strimzi (only if installed by a previous version of this chart)
 kubectl delete crd kafkabridges.kafka.strimzi.io
 kubectl delete crd kafkaconnectors.kafka.strimzi.io
 kubectl delete crd kafkaconnects.kafka.strimzi.io
